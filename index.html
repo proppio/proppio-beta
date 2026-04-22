@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Proppio — Demo</title>
+  <meta name="description" content="Habla con Proppio, el agente de voz IA para agencias inmobiliarias españolas.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b0d12">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Proppio — Demo de agente de voz">
+  <meta property="og:description" content="Habla con Proppio y comprueba cómo cualifica un lead inmobiliario en tiempo real.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://www.proppio.ai/og-v2.png?v=3">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Proppio">
+
+  <!-- Favicon inline SVG (mismo que landing) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230b0d12'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dominant-baseline='central' font-family='Georgia,serif' font-style='italic' font-size='42' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+
+  <!-- Fuentes idénticas al landing -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+  <style>
+:root{
+  --bg:#ffffff;
+  --ink:#0b0d12;
+  --ink-2:#4a4f5a;
+  --muted:#8b90a0;
+  --line:#e7e8ed;
+  --soft:#f6f7fa;
+  --blue:#1a44ff;
+  --blue-50:#eaefff;
+  --blue-ink:#0a1f7a;
+  --dark:#0b0d12;
+  --lime:#baff3b;
+  --lime-2:#c7ff5b;
+  --lime-ink:#0b3b00;
+  --red:#ff3b30;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+html,body{background:var(--bg);color:var(--ink);font-family:"Geist",sans-serif;-webkit-font-smoothing:antialiased;font-size:16px}
+body{overflow-x:hidden;min-height:100vh}
+a{text-decoration:none;color:inherit}
+.container{max-width:1200px;margin:0 auto;padding:0 32px}
+.mono{font-family:"Geist Mono",monospace}
+
+/* NAV — idéntico al landing */
+.nav-wrap{position:sticky;top:0;left:0;right:0;z-index:50;background:#fff;border-bottom:1px solid transparent;transition:border-color .2s ease, box-shadow .2s ease}
+.nav-wrap.scrolled{border-bottom-color:var(--line);box-shadow:0 1px 2px rgba(10,20,90,.03)}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0}
+.brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:600;letter-spacing:-.015em;transition:opacity .15s ease}
+.brand:hover{opacity:.7}
+.brand .mark{width:30px;height:30px;border-radius:50%;background:var(--ink);display:grid;place-items:center;color:#fff;font-family:"Instrument Serif";font-style:italic;font-size:20px;line-height:1}
+.nav-pill{background:var(--lime);color:var(--lime-ink);padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:500;border:1px solid rgba(0,0,0,.08)}
+
+/* HERO */
+.hero{padding:48px 0 32px;position:relative;display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:center;min-height:560px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;padding:6px 12px 6px 10px;border:1px solid var(--line);background:var(--soft);border-radius:999px;font-size:12.5px;color:var(--ink-2)}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px rgba(26,68,255,.15)}
+.h1{font-weight:500;font-size:64px;line-height:.98;letter-spacing:-.032em;margin-top:24px;text-wrap:balance;max-width:15ch}
+.h1 em{font-family:"Instrument Serif";font-style:italic;font-weight:400;color:var(--blue)}
+.sub{font-size:18px;line-height:1.5;color:var(--ink-2);max-width:48ch;margin-top:24px}
+
+/* EXAMPLE BOX */
+.example{margin-top:32px;padding:20px 22px;background:var(--soft);border:1px solid var(--line);border-radius:16px;max-width:44ch}
+.example .lbl{font-family:"Geist Mono";font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.example .txt{font-size:14.5px;line-height:1.55;color:var(--ink);font-style:italic;font-family:"Instrument Serif";font-weight:400}
+.example .txt::before{content:"\201C"}
+.example .txt::after{content:"\201D"}
+
+/* PHONE VISUAL */
+.voice{position:relative;display:flex;justify-content:center;align-items:center;min-height:620px}
+.phone{width:320px;height:620px;background:#0b0d12;border-radius:44px;padding:10px;position:relative;box-shadow:0 50px 80px -30px rgba(10,20,90,.35), 0 20px 40px -20px rgba(0,0,0,.18);z-index:2}
+.phone::before{content:"";position:absolute;top:18px;left:50%;transform:translateX(-50%);width:108px;height:26px;background:#000;border-radius:14px;z-index:3}
+.screen{background:#fff;border-radius:34px;height:100%;overflow:hidden;display:flex;flex-direction:column;position:relative}
+
+.statusbar{padding:14px 28px 0;display:flex;justify-content:space-between;font-family:"Geist Mono";font-size:11px;font-weight:500;color:#111}
+
+.callhead{padding:40px 24px 0;text-align:center}
+.call-caller{font-size:12px;color:var(--muted);font-family:"Geist Mono";text-transform:uppercase;letter-spacing:.06em}
+.call-name{font-family:"Instrument Serif";font-size:36px;letter-spacing:-.015em;margin-top:10px;color:var(--ink)}
+.call-ph{font-size:13px;color:var(--ink-2);font-family:"Geist Mono";margin-top:6px}
+.call-status{font-size:13.5px;color:var(--muted);font-weight:500;margin-top:14px;display:flex;justify-content:center;align-items:center;gap:8px;transition:color .2s}
+.call-status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--muted);transition:background .2s}
+
+/* Estados del status */
+.phone.is-idle .call-status{color:var(--muted)}
+.phone.is-idle .call-status::before{background:var(--muted)}
+
+.phone.is-connecting .call-status{color:#f59e0b}
+.phone.is-connecting .call-status::before{background:#f59e0b;animation:pulse 1.2s infinite}
+
+.phone.is-active .call-status{color:var(--blue)}
+.phone.is-active .call-status::before{background:var(--blue);animation:pulse 1.4s infinite}
+
+.phone.is-error .call-status{color:var(--red)}
+.phone.is-error .call-status::before{background:var(--red)}
+
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.75)}}
+
+.waves{flex:1;margin-top:28px;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 24px;min-height:120px}
+.waves span{display:block;width:4px;border-radius:2px;background:linear-gradient(180deg,var(--blue),#7e95ff);animation:wav 1.4s infinite ease-in-out}
+.waves span:nth-child(1){height:20%;animation-delay:0s}
+.waves span:nth-child(2){height:55%;animation-delay:.08s}
+.waves span:nth-child(3){height:35%;animation-delay:.16s}
+.waves span:nth-child(4){height:72%;animation-delay:.24s}
+.waves span:nth-child(5){height:92%;animation-delay:.32s}
+.waves span:nth-child(6){height:60%;animation-delay:.40s}
+.waves span:nth-child(7){height:100%;animation-delay:.48s}
+.waves span:nth-child(8){height:78%;animation-delay:.56s}
+.waves span:nth-child(9){height:48%;animation-delay:.64s}
+.waves span:nth-child(10){height:65%;animation-delay:.72s}
+.waves span:nth-child(11){height:40%;animation-delay:.80s}
+.waves span:nth-child(12){height:80%;animation-delay:.88s}
+.waves span:nth-child(13){height:58%;animation-delay:.96s}
+.waves span:nth-child(14){height:32%;animation-delay:1.04s}
+.waves span:nth-child(15){height:70%;animation-delay:1.12s}
+.waves span:nth-child(16){height:22%;animation-delay:1.20s}
+@keyframes wav{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(1)}}
+
+.phone-msg{padding:16px 24px;min-height:72px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:13.5px;line-height:1.45;color:var(--ink-2)}
+.phone-msg strong{color:var(--ink);font-weight:500}
+
+.call-ctrls{display:flex;justify-content:center;gap:18px;padding:14px 0 24px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.04))}
+.cc{width:54px;height:54px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--ink-2);font-size:20px;border:0;cursor:pointer;transition:all .15s;font-family:inherit}
+.cc:hover:not(:disabled){transform:translateY(-2px);background:#e7e8ed}
+.cc:disabled{opacity:.5;cursor:not-allowed}
+.cc-main{width:62px;height:62px;background:var(--lime);color:var(--lime-ink);font-size:22px;border:1px solid rgba(0,0,0,.08)}
+.cc-main:hover:not(:disabled){background:var(--lime-2)}
+.cc-main.is-end{background:var(--red);color:#fff;border-color:transparent}
+.cc-main.is-end:hover:not(:disabled){background:#e62e24}
+
+/* floating notifs — visibles por defecto (como en el landing) */
+.notif{position:absolute;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;width:250px;font-size:12.5px;box-shadow:0 20px 40px -16px rgba(10,20,90,.18);z-index:3}
+.notif .h{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.notif .sq{width:26px;height:26px;background:var(--blue-50);color:var(--blue);border-radius:8px;display:grid;place-items:center;font-weight:600;font-size:13px;font-family:"Instrument Serif";font-style:italic}
+.notif .n{font-weight:500;font-size:12.5px}
+.notif .tm{margin-left:auto;font-family:"Geist Mono";font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.notif .body{font-size:12px;color:var(--ink-2);line-height:1.4}
+.notif-1{top:140px;left:-30px;transform:rotate(-3deg)}
+.notif-2{bottom:80px;right:-20px;transform:rotate(2deg)}
+
+/* orbit behind phone */
+.orbit{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1;pointer-events:none}
+.orbit::before,.orbit::after{content:"";position:absolute;border-radius:50%;border:1px dashed rgba(26,68,255,.18)}
+.orbit::before{width:520px;height:520px}
+.orbit::after{width:380px;height:380px;border-color:rgba(26,68,255,.25)}
+
+/* ERROR BANNER */
+.err-banner{display:none;margin:16px 0 0;padding:12px 16px;background:#fff1f0;border:1px solid #ffccc9;border-radius:12px;font-size:13px;color:#a8150c;max-width:44ch}
+.err-banner.show{display:block}
+
+/* FOOTER pequeño */
+.footer{padding:40px 0 32px;margin-top:48px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+.footer a{color:var(--blue);font-weight:500}
+.footer .brand-small{display:flex;align-items:center;gap:8px}
+.footer .brand-small .mark{width:22px;height:22px;border-radius:50%;background:var(--ink);display:grid;place-items:center;color:#fff;font-family:"Instrument Serif";font-style:italic;font-size:15px;line-height:1}
+
+/* MOBILE */
+@media (max-width: 980px){
+  .hero{grid-template-columns:1fr;gap:48px;padding:32px 0 24px;min-height:auto}
+  .h1{font-size:44px}
+  .voice{min-height:620px}
+  .notif-1{top:80px;left:10px}
+  .notif-2{bottom:50px;right:10px}
+}
+@media (max-width: 420px){
+  .h1{font-size:36px}
+  .sub{font-size:16px}
+  .phone{width:280px;height:560px}
+  .call-name{font-size:30px}
+  .notif{width:220px;font-size:11.5px}
+}
+  </style>
+</head>
+<body>
+
+<div class="nav-wrap" id="navWrap">
+  <div class="container">
+    <nav class="nav">
+      <a class="brand" href="https://www.proppio.ai" aria-label="Proppio — Ir a proppio.ai"><div class="mark">P</div>Proppio</a>
+      <span class="nav-pill">Demo beta</span>
+    </nav>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div>
+      <div class="eyebrow"><span class="dot"></span> Demostración en directo</div>
+      <h1 class="h1">Habla con <em>Proppio</em>.</h1>
+      <p class="sub">Pulsa el botón y saluda. Proppio te atenderá como lo haría con un cliente real: te preguntará qué buscas, te propondrá propiedades de su catálogo y te agendará una visita.</p>
+
+      <div class="example">
+        <div class="lbl">Ejemplo de lo que puedes decir</div>
+        <div class="txt">Hola, busco un piso de alquiler en Madrid, zona Chamberí, unas tres habitaciones y hasta 1800 euros al mes.</div>
+      </div>
+
+      <div class="err-banner" id="errBanner"></div>
+    </div>
+
+    <div class="voice">
+      <div class="orbit"></div>
+
+      <div class="notif notif-1" id="notif-1">
+        <div class="h"><div class="sq">P</div><div class="n">Llamada entrante</div><div class="tm">Ahora</div></div>
+        <div class="body">Demo web · prueba de Proppio</div>
+      </div>
+
+      <div class="phone is-idle" id="phone" aria-live="polite">
+        <div class="screen">
+          <div class="statusbar"><span>9:41</span><span>●●● 5G ▮</span></div>
+
+          <div class="callhead">
+            <div class="call-caller">Proppio · en llamada con</div>
+            <div class="call-name">tú</div>
+            <div class="call-ph">Demo web · sin número</div>
+            <div class="call-status" id="callStatus">Listo para iniciar</div>
+          </div>
+
+          <div class="waves" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+
+          <div class="phone-msg" id="phoneMsg">
+            Pulsa el botón verde para iniciar la llamada.
+          </div>
+
+          <div class="call-ctrls">
+            <button class="cc" id="muteBtn" aria-label="Silenciar" disabled title="Silenciar">🎤</button>
+            <button class="cc cc-main" id="mainBtn" aria-label="Iniciar llamada" title="Iniciar llamada">📞</button>
+            <button class="cc" id="infoBtn" aria-label="Ayuda" disabled title="Ayuda">ⓘ</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="notif notif-2" id="notif-2">
+        <div class="h"><div class="sq">V</div><div class="n">Visita agendada</div><div class="tm">hace 4 s</div></div>
+        <div class="body">En real: lead cualificado + evento en Calendar</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="brand-small">
+      <div class="mark">P</div>
+      <span>Proppio · Demo privada</span>
+    </div>
+    <div>
+      Vuelve a <a href="https://www.proppio.ai" target="_blank" rel="noopener">proppio.ai</a>
+    </div>
+  </footer>
+
+</div>
+
+<!-- ============================================================ -->
+<!-- Lógica de llamada con Retell Web Call SDK                    -->
+<!-- ============================================================ -->
+<script type="module">
+  import { RetellWebClient } from "https://esm.sh/retell-client-js-sdk@2.0.7";
+
+  const CREATE_CALL_ENDPOINT =
+    "https://proppio-voice-production.up.railway.app/retell/create-web-call";
+
+  // Elementos
+  const phone      = document.getElementById("phone");
+  const callStatus = document.getElementById("callStatus");
+  const phoneMsg   = document.getElementById("phoneMsg");
+  const mainBtn    = document.getElementById("mainBtn");
+  const errBanner  = document.getElementById("errBanner");
+
+  // Nav sticky con sombra al hacer scroll (mismo comportamiento que landing)
+  const nav = document.getElementById("navWrap");
+  window.addEventListener("scroll", () => {
+    nav.classList.toggle("scrolled", window.scrollY > 8);
+  });
+
+  // Estado
+  let retellClient = null;
+  let isCallActive = false;
+  let isConnecting = false;
+  let callStartMs  = null;
+  let timerHandle  = null;
+
+  function setState(state) {
+    phone.classList.remove("is-idle", "is-connecting", "is-active", "is-error");
+    phone.classList.add("is-" + state);
+  }
+
+  function setStatus(text)  { callStatus.textContent = text; }
+  function setMessage(html) { phoneMsg.innerHTML = html; }
+
+  function showError(msg) {
+    errBanner.textContent = msg;
+    errBanner.classList.add("show");
+  }
+  function clearError() {
+    errBanner.textContent = "";
+    errBanner.classList.remove("show");
+  }
+
+  function formatTime(ms) {
+    const s = Math.floor(ms / 1000);
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${m}:${String(r).padStart(2, "0")}`;
+  }
+
+  function startTimer() {
+    callStartMs = Date.now();
+    stopTimer();
+    timerHandle = setInterval(() => {
+      if (!callStartMs) return;
+      const elapsed = Date.now() - callStartMs;
+      setStatus(`● ${formatTime(elapsed)} · en directo`);
+    }, 500);
+  }
+
+  function stopTimer() {
+    if (timerHandle) clearInterval(timerHandle);
+    timerHandle = null;
+    callStartMs = null;
+  }
+
+  async function startCall() {
+    if (isCallActive || isConnecting) return;
+    clearError();
+    isConnecting = true;
+
+    setState("connecting");
+    setStatus("Conectando...");
+    setMessage("Pidiendo permiso al micrófono...");
+    mainBtn.disabled = true;
+
+    try {
+      // 1) access_token desde Railway
+      const resp = await fetch(CREATE_CALL_ENDPOINT, {
+        method:  "POST",
+        headers: { "Content-Type": "application/json" },
+        body:    JSON.stringify({}),
+      });
+
+      if (!resp.ok) {
+        const errBody = await resp.json().catch(() => ({}));
+        throw new Error(errBody.detail || `Servidor respondió ${resp.status}`);
+      }
+
+      const { access_token } = await resp.json();
+      if (!access_token) throw new Error("Respuesta del servidor sin access_token");
+
+      // 2) SDK
+      retellClient = new RetellWebClient();
+
+      retellClient.on("call_started", () => {
+        isCallActive = true;
+        isConnecting = false;
+        setState("active");
+        startTimer();
+        setMessage("<strong>Habla con naturalidad.</strong><br>Proppio te está escuchando.");
+        mainBtn.disabled  = false;
+        mainBtn.textContent = "📞";
+        mainBtn.classList.add("is-end");
+        mainBtn.setAttribute("aria-label", "Colgar");
+        mainBtn.title = "Colgar";
+      });
+
+      retellClient.on("call_ended", () => {
+        endCallUI("Llamada terminada");
+      });
+
+      retellClient.on("error", (err) => {
+        console.error("[Retell] error:", err);
+        showError(err?.message || "Error inesperado en la llamada");
+        endCallUI("Error", "error");
+      });
+
+      // 3) Start
+      await retellClient.startCall({ accessToken: access_token });
+
+    } catch (err) {
+      console.error("[Demo] Error iniciando llamada:", err);
+      showError(err.message || "No se pudo iniciar la llamada. Comprueba tu micrófono y vuelve a intentarlo.");
+      endCallUI("Reintentar", "error");
+    }
+  }
+
+  function hangUp() {
+    if (!retellClient || !isCallActive) return;
+    try { retellClient.stopCall(); }
+    catch (err) { console.error("[Demo] Error colgando:", err); }
+  }
+
+  function endCallUI(statusText, stateOverride) {
+    stopTimer();
+    isCallActive = false;
+    isConnecting = false;
+    setState(stateOverride || "idle");
+    setStatus(statusText);
+    setMessage("¿Quieres probar otra conversación? Pulsa de nuevo.");
+    mainBtn.disabled  = false;
+    mainBtn.textContent = "📞";
+    mainBtn.classList.remove("is-end");
+    mainBtn.setAttribute("aria-label", "Iniciar llamada");
+    mainBtn.title = "Iniciar llamada";
+  }
+
+  mainBtn.addEventListener("click", () => {
+    if (isCallActive) hangUp();
+    else startCall();
+  });
+
+  // Estado inicial
+  setState("idle");
+  setStatus("Listo para iniciar");
+</script>
+
+</body>
+</html>
